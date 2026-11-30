@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><path d="M256 96 400 168v176L256 416 112 344V168z" fill="#fde68a"/><path d="M112 168 256 240l144-72M256 240v176" fill="none" stroke="#b45309" stroke-width="20" stroke-linejoin="round"/><path d="M184 132l144 72" stroke="#b45309" stroke-width="20"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 9 90 90"><defs><clipPath id="r"><rect x="9" y="9" width="90" height="90" rx="20"/></clipPath></defs><g clip-path="url(#r)">
+  <defs>
+    <linearGradient id="bbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1229"/><stop offset="0.55" stop-color="#1E1B4B"/><stop offset="1" stop-color="#3B0764"/>
+    </linearGradient>
+    <radialGradient id="bhalo" cx="0.5" cy="0.47" r="0.45">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.32"/><stop offset="0.6" stop-color="#6366F1" stop-opacity="0.12"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bgrid" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.35" fill="#A5B4FC" fill-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="108" height="108" fill="url(#bbg)"/>
+  <rect width="108" height="108" fill="url(#bgrid)"/>
+  <rect width="108" height="108" fill="url(#bhalo)"/>
+  <!-- trazos de circuito tenues -->
+  <g fill="none" stroke="#818CF8" stroke-opacity="0.22" stroke-width="0.5">
+    <path d="M0 22 H14 L20 28 H26"/><path d="M108 86 H94 L88 80 H82"/><path d="M86 0 V10 L80 16 V22"/><path d="M22 108 V98 L28 92 V86"/>
+  </g>
+
+  <!-- Ícono adaptable de Android (mismo estilo que Asistencia biométrica): el contenido importante queda en la zona segura central (66 × 66). -->
+  <defs>
+    <linearGradient id="fline" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8F9"/><stop offset="0.55" stop-color="#818CF8"/><stop offset="1" stop-color="#E879F9"/>
+    </linearGradient>
+    <linearGradient id="fscan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/><stop offset="0.5" stop-color="#A5F3FC"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fscanGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0.28"/>
+    </linearGradient>
+    <filter id="fglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="0.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="fsaco"><path d="M47.5 40.5C39 45 34.5 55 35 64.5 35.6 74.5 43 79.5 54 79.5S72.4 74.5 73 64.5C73.5 55 69 45 60.5 40.5Z"/></clipPath>
+  </defs>
+  <g transform="translate(54 54) scale(0.84) translate(-54 -54)">
+
+  <!-- Marco de enfoque (esquinas) -->
+  <g fill="none" stroke="url(#fline)" stroke-width="2.6" stroke-linecap="round" filter="url(#fglow)">
+    <path d="M27 36v-6a4 4 0 0 1 4-4h6"/><path d="M71 26h6a4 4 0 0 1 4 4v6"/>
+    <path d="M81 72v6a4 4 0 0 1-4 4h-6"/><path d="M37 82h-6a4 4 0 0 1-4-4v-6"/>
+  </g>
+
+  <!-- Costal amarrado -->
+  <g filter="url(#fglow)" fill="none" stroke="url(#fline)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cuerpo -->
+    <path d="M47.5 40.5C39 45 34.5 55 35 64.5 35.6 74.5 43 79.5 54 79.5S72.4 74.5 73 64.5C73.5 55 69 45 60.5 40.5" stroke-width="1.8"/>
+    <!-- boca del costal (puntas) -->
+    <path d="M47.5 40.5C45 37 42.5 33.5 43.5 30.5 46.5 32 49.5 34 51 36.5 52 33.5 53 31 54 29.5 55 31 56 33.5 57 36.5 58.5 34 61.5 32 64.5 30.5 65.5 33.5 63 37 60.5 40.5" stroke-width="1.6"/>
+    <!-- amarre -->
+    <path d="M46.5 40.5Q54 43.5 61.5 40.5" stroke-width="2.2"/>
+    <path d="M46.5 40.5Q54 37.8 61.5 40.5" stroke-width="1"/>
+  </g>
+  <!-- tejido del costal (malla tenue, estilo de la otra app) -->
+  <g clip-path="url(#fsaco)" fill="none" stroke="url(#fline)" stroke-width="0.6" stroke-opacity="0.45">
+    <path d="M36 50H72M35 72H73M40 44L48 79M68 44L60 79"/>
+  </g>
+  <g fill="#E0F2FE" filter="url(#fglow)">
+    <circle cx="46.5" cy="40.5" r="1.2"/><circle cx="61.5" cy="40.5" r="1.2"/><circle cx="54" cy="29.5" r="1"/>
+    <circle cx="43.5" cy="30.5" r="0.9"/><circle cx="64.5" cy="30.5" r="0.9"/>
+  </g>
+
+  <!-- Etiqueta con código de barras -->
+  <rect x="43" y="54" width="22" height="15" rx="1.6" fill="#0B1229" fill-opacity="0.55" stroke="url(#fline)" stroke-width="1"/>
+  <g fill="#E0F2FE">
+    <rect x="45.5" y="56.5" width="0.9" height="8"/><rect x="47.2" y="56.5" width="0.5" height="8"/><rect x="48.4" y="56.5" width="1.4" height="8"/>
+    <rect x="50.6" y="56.5" width="0.5" height="8"/><rect x="51.8" y="56.5" width="0.9" height="8"/><rect x="53.5" y="56.5" width="0.5" height="8"/>
+    <rect x="54.7" y="56.5" width="1.4" height="8"/><rect x="56.8" y="56.5" width="0.5" height="8"/><rect x="58" y="56.5" width="0.9" height="8"/>
+    <rect x="59.7" y="56.5" width="0.5" height="8"/><rect x="60.9" y="56.5" width="1.4" height="8"/>
+    <rect x="45.5" y="65.6" width="16.8" height="1" rx="0.5" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Línea de escaneo -->
+  <g clip-path="url(#fsaco)">
+    <rect x="34" y="51" width="40" height="10" fill="url(#fscanGlow)"/>
+  </g>
+  <rect x="29" y="60.4" width="50" height="1.6" rx="0.8" fill="url(#fscan)" filter="url(#fglow)"/>
+  </g>
+</g></svg>
