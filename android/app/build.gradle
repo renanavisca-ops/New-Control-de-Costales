@@ -7,8 +7,8 @@ android {
         applicationId "com.costales.tienda"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "0.1.1"
+        versionCode 4
+        versionName "0.1.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Firma fija: GitHub Actions deja la clave en COSTALES_KEYSTORE (desde los secretos del repositorio).
+    // Con la misma firma, cada APK nuevo se instala encima del anterior sin desinstalar ni reactivar el celular.
+    def claveFija = System.getenv("COSTALES_KEYSTORE")
+    signingConfigs {
+        if (claveFija) {
+            fija {
+                storeFile file(claveFija)
+                storePassword System.getenv("COSTALES_KEYSTORE_PASSWORD")
+                keyAlias "costales"
+                keyPassword System.getenv("COSTALES_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (claveFija) signingConfig signingConfigs.fija
+        }
         release {
+            if (claveFija) signingConfig signingConfigs.fija
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
