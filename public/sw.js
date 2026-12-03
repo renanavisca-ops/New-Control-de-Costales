@@ -21,7 +21,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // Supabase y otros servicios van directo a la red
 
   // Archivos de la app (llevan hash en el nombre): primero caché
-  if (url.pathname.startsWith('/_next/static/') || url.pathname === '/icon.svg') {
+  if (url.pathname.startsWith('/_next/static/') || url.pathname === '/icon.svg' || url.pathname === '/icon.png') {
     event.respondWith(
       caches.match(req).then(
         (hit) =>
