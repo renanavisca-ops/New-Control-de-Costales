@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Control de Costales',
   description: 'Control de costales desde el centro de distribución hasta la tienda.',
-  icons: { icon: '/icon.svg', apple: '/icon.svg' },
+  icons: { icon: '/icon.png', apple: '/apple-icon.png' },
   appleWebApp: { capable: true, title: 'Costales' },
 };
 
